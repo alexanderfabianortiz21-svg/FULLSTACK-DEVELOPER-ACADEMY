@@ -34,7 +34,7 @@ export const Spinner = () => <div role="status" className="flex items-center gap
 /** Muestra carga o error mientras no hay datos. */
 export function Load<T>({ q, children }: { q: { data?: T; error?: ApiError; reload: () => void }; children: (d: T) => ReactNode }) {
   if (q.data !== undefined) return <>{children(q.data)}</>;
-  if (q.error) return <div className="grid max-w-xl gap-3"><Alert>{q.error.message}</Alert><div><Button variant="line" onClick={q.reload}>Reintentar</Button></div></div>;
+  if (q.error) return <div className="grid max-w-xl gap-3"><Alert>{q.error.message}</Alert>{(q.error.status === 0 || q.error.status >= 500) && <div><Button variant="line" onClick={q.reload}>Reintentar</Button></div>}</div>;
   return <Spinner />;
 }
 export const Page = ({ title, intro, actions, children }: { title: string; intro?: ReactNode; actions?: ReactNode; children: ReactNode }) => (
