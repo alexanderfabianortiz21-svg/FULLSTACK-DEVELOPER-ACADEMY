@@ -1,3 +1,4 @@
+import { ArrowRight, Check } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Logo, ThemeButton } from '@/components/Layout';
@@ -12,26 +13,50 @@ const STEPS = [
   ['Construye', '26 proyectos, de una calculadora a un sistema en la nube.'],
 ];
 
+/** Muestra real de lo que hace la academia: un programa del estudiante, sus pruebas y un error explicado. */
+function Pizarra() {
+  return (
+    <figure className="elevado grid overflow-hidden rounded-2xl border bg-panel lg:grid-cols-[1.25fr_1fr]" aria-label="Ejemplo de un ejercicio resuelto en la academia">
+      <div className="border-b p-5 sm:p-7 lg:border-r lg:border-b-0">
+        <p className="text-sm text-mute">Ejercicio · Variables y operadores</p>
+        <p className="mt-1 font-display text-xl font-bold">Saluda a quien llega</p>
+        <pre className="mt-4 overflow-x-auto rounded-xl bg-bg p-4 font-mono text-[15px] leading-relaxed"><code><span className="text-mute">1 </span> <span className="text-info">const</span> nombre = <span className="text-ok">"Ana"</span>;{'\n'}<span className="text-mute">2 </span> console.log(<span className="text-ok">"Hola, "</span> + nombre);</code></pre>
+      </div>
+      <div className="grid content-start gap-4 p-5 sm:p-7">
+        <p className="text-sm text-mute">Resultado</p>
+        <p className="font-mono">Hola, Ana</p>
+        <ul className="grid gap-2">{['Muestra el saludo', 'Usa la variable'].map((t) => <li key={t} className="flex items-center gap-2 text-ok"><Check className="size-5 shrink-0" aria-hidden />{t}</li>)}</ul>
+        <p className="border-t pt-4 text-sm text-mute">Si escribes <code className="font-mono text-bad">nombr</code>, el error llega en español: qué pasó, en qué línea y qué revisar.</p>
+      </div>
+    </figure>
+  );
+}
+
 export function Welcome() {
   return (
-    <div className="cuadricula min-h-dvh"><title>FullStack Developer Academy</title>
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4"><Logo /><div className="flex gap-2"><ThemeButton /><Link to="/entrar" className={button({ variant: 'line' })}>Entrar</Link></div></header>
-      <main className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-20">
-        <div className="grid gap-6">
-          <h1 className="text-4xl sm:text-6xl">De nunca haber programado a construir software.</h1>
-          <p className="max-w-[55ch] text-lg text-mute">Una academia en español que empieza por qué es una computadora y avanza, paso a paso, hasta aplicaciones Full-Stack desplegadas.</p>
-          <div><Link to="/registro" className={button({ className: 'min-h-13 px-6 text-lg' })}>Crear cuenta</Link></div>
-        </div>
-        <ol className="relative grid gap-8 border-l-3 border-tiza pl-8">
-          {STEPS.map(([t, d]) => <li key={t} className="relative"><span className="absolute top-1.5 -left-[2.6rem] size-4 rounded-full border-3 border-tiza bg-bg" aria-hidden /><h2 className="text-2xl">{t}</h2><p className="text-mute">{d}</p></li>)}
-        </ol>
+    <div className="min-h-dvh"><title>FullStack Developer Academy</title>
+      <div aria-hidden className="cuadricula-viva pointer-events-none fixed inset-0 -z-10" />
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-5"><Logo /><div className="flex shrink-0 gap-1 sm:gap-2"><ThemeButton /><Link to="/entrar" className={button({ variant: 'line' })}>Entrar</Link></div></header>
+      <main className="mx-auto grid max-w-6xl gap-16 px-5 pt-10 pb-20 lg:pt-20">
+        <section className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+          <div className="grid gap-7">
+            <h1 className="text-[clamp(2.6rem,6.6vw,5.4rem)] font-[720] tracking-[-0.025em] [font-stretch:94%]">De nunca haber programado a <span className="trazo whitespace-nowrap">construir software.</span></h1>
+            <p className="max-w-[52ch] text-lg text-mute sm:text-xl">Una academia en español que empieza por qué es una computadora y avanza, paso a paso, hasta aplicaciones Full-Stack desplegadas.</p>
+            <div><Link to="/registro" className={button({ className: 'min-h-14 px-7 text-lg' })}>Crear cuenta<ArrowRight className="size-5" aria-hidden /></Link></div>
+          </div>
+          <ol className="relative grid gap-7 pl-12">
+            <span aria-hidden className="absolute top-3 bottom-3 left-[0.95rem] w-[3px] rounded-full bg-tiza" />
+            {STEPS.map(([t, d], i) => <li key={t} className="relative"><span className="cifra absolute top-0 -left-12 grid size-8 place-items-center rounded-full border-3 border-tiza bg-bg text-sm text-tiza" aria-hidden>{i + 1}</span><h2 className="text-2xl sm:text-3xl">{t}</h2><p className="mt-1 text-mute">{d}</p></li>)}
+          </ol>
+        </section>
+        <Pizarra />
       </main>
     </div>
   );
 }
 
 function Shell({ title, children }: { title: string; children: ReactNode }) {
-  return <div className="cuadricula grid min-h-dvh place-items-center px-4 py-10"><title>{`${title} · FullStack Developer Academy`}</title><main className="grid w-full max-w-md gap-6 rounded-xl border bg-panel p-6 sm:p-8"><Logo /><h1 className="text-3xl">{title}</h1>{children}</main></div>;
+  return <div className="grid min-h-dvh place-items-center px-4 py-10"><title>{`${title} · FullStack Developer Academy`}</title><div aria-hidden className="cuadricula-viva pointer-events-none fixed inset-0 -z-10" /><main className="elevado grid w-full max-w-md gap-6 rounded-2xl border bg-panel p-6 sm:p-8"><Logo /><h1 className="trazo trazo-corto text-4xl">{title}</h1>{children}</main></div>;
 }
 function useSubmit(path: string) {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''); const set = useSession((s) => s.set); const nav = useNavigate();

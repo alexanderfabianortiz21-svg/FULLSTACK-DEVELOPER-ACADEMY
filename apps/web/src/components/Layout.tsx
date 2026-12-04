@@ -8,7 +8,7 @@ import { Button, Modal, Spinner } from './ui';
 
 const NAV = [['/', 'Panel', LayoutDashboard], ['/ruta', 'Ruta', BookOpen], ['/ejercicios', 'Ejercicios', Dumbbell], ['/algoritmos', 'Algoritmos', Workflow], ['/editor', 'Editor libre', Code2], ['/proyectos', 'Proyectos', FolderGit2], ['/evaluaciones', 'Evaluaciones', ClipboardCheck], ['/profesor', 'Profesor IA', Bot], ['/tecnologias', 'Tecnologías', Compass], ['/certificados', 'Certificados', Award], ['/perfil', 'Perfil', User]] as const;
 
-export const Logo = () => <Link to="/" className="flex items-center gap-3 font-display text-lg leading-tight font-bold"><img src="/icono.svg" alt="" width={36} height={36} className="rounded-lg border" /><span>FullStack<br /><span className="text-tiza">Developer Academy</span></span></Link>;
+export const Logo = () => <Link to="/" className="flex min-w-0 items-center gap-2.5 font-display text-base leading-tight font-bold sm:gap-3 sm:text-lg"><img src="/icono.svg" alt="" width={36} height={36} className="rounded-lg border" /><span>FullStack<br /><span className="text-tiza">Developer Academy</span></span></Link>;
 export function ThemeButton() {
   const { user, theme } = useSession(); const [, bump] = useState(0);
   const dark = (user?.theme ?? document.documentElement.dataset.theme) !== 'light';

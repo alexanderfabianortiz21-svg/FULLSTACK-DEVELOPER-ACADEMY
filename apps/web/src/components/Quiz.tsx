@@ -15,7 +15,7 @@ export function Quiz({ questions, submit, label = 'Comprobar' }: { questions: { 
     <form className="grid gap-6" onSubmit={(e) => void send(e)}>
       {questions.map((q, i) => (
         <fieldset key={i} className="grid gap-1" disabled={busy}><legend className="mb-2 text-lg font-bold">{i + 1}. {q.q}</legend>
-          {q.options.map((o, j) => <label key={j} className="flex min-h-11 items-center gap-3 rounded-lg border bg-panel px-4 py-2 hover:bg-raise has-checked:border-tiza"><input type="radio" className="size-5 shrink-0 accent-(--tiza)" name={`${id}${i}`} checked={a[i] === j} onChange={() => { setA({ ...a, [i]: j }); setG(null); }} /><span>{o}</span></label>)}
+          {q.options.map((o, j) => <label key={j} className="flex min-h-11 items-center gap-3 rounded-lg border bg-panel px-4 py-2 transition-colors hover:bg-raise has-checked:border-tiza has-checked:bg-raise has-checked:font-bold"><input type="radio" className="size-5 shrink-0 accent-(--tiza)" name={`${id}${i}`} checked={a[i] === j} onChange={() => { setA({ ...a, [i]: j }); setG(null); }} /><span>{o}</span></label>)}
           {g?.items[i] && <p className={g.items[i].correct ? 'text-ok' : 'text-bad'}>{g.items[i].correct ? `Correcto. ${g.items[i].why}` : 'No es correcta. Vuelve a la explicación y prueba otra vez.'}</p>}
         </fieldset>))}
       {error && <Alert>{error}</Alert>}
