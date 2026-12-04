@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/atkinson-hyperlegible-next/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+@import '@fontsource/atkinson-hyperlegible-mono/400.css';
+
+/* Pizarra (oscuro) y cuaderno (claro): mismos nombres, distintos valores. */
+:root, [data-theme='dark'] { color-scheme: dark; --bg: #14201d; --panel: #1a2925; --raise: #23362f; --line: #35493f; --ink: #eef3ea; --mute: #a9bab0; --tiza: #f4c95d; --on-tiza: #1c1a0e; --ok: #7fd8a4; --bad: #ff9f8a; --info: #8cc7e8; --cuadro: rgb(255 255 255 / .025); }
+[data-theme='light'] { color-scheme: light; --bg: #f2f5ef; --panel: #ffffff; --raise: #e6ece4; --line: #c4d0c6; --ink: #16241f; --mute: #4d5f56; --tiza: #8a5200; --on-tiza: #ffffff; --ok: #0d6b40; --bad: #ad3118; --info: #1a5f8b; --cuadro: rgb(20 60 45 / .05); }
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raise: var(--raise); --color-line: var(--line); --color-ink: var(--ink); --color-mute: var(--mute);
+  --color-tiza: var(--tiza); --color-on-tiza: var(--on-tiza); --color-ok: var(--ok); --color-bad: var(--bad); --color-info: var(--info);
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif; --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif; --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+}
+@layer base {
+  * { border-color: var(--line); }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; font-weight: 650; text-wrap: balance; letter-spacing: -.015em; }
+  button, [role='tab'], summary { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { font-size: 16px; }
+  :focus-visible { outline: 3px solid var(--tiza); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--tiza); color: var(--on-tiza); }
+}
+.cuadricula { background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px); background-size: 28px 28px; }
+.prosa { max-width: 68ch; overflow-wrap: anywhere; }
+.prosa > * + * { margin-top: .85em; }
+.prosa h3 { font-size: 1.15rem; margin-top: 1.4em; }
+.prosa ul, .prosa ol { padding-left: 1.3em; } .prosa ul { list-style: disc; } .prosa ol { list-style: decimal; }
+.prosa code { font-family: var(--font-mono); background: var(--raise); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+.prosa pre { background: var(--raise); padding: 1rem; border-radius: 8px; overflow-x: auto; } .prosa pre code { background: none; padding: 0; }
+.prosa a { color: var(--info); text-decoration: underline; } .prosa strong { font-weight: 700; }
+.prosa table { display: block; overflow-x: auto; border-collapse: collapse; } .prosa td, .prosa th { border: 1px solid var(--line); padding: .3rem .6rem; }
+.cm-editor { font-size: 15px; } .cm-editor .cm-scroller { font-family: var(--font-mono); line-height: 1.55; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+.entra { animation: entra 220ms cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media print { .no-imprimir { display: none !important; } }

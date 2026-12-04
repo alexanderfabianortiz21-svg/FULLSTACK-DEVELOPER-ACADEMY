@@ -1,0 +1,29 @@
+{
+  "name": "fullstack-developer-academy",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:start": "node scripts/local-db.mjs start",
+    "db:stop": "node scripts/local-db.mjs stop",
+    "db:migrate": "npm run migrate -w @fda/api",
+    "db:seed": "npm run seed -w @fda/api",
+    "dev": "concurrently -n api,web -c green,yellow \"npm run dev -w @fda/api\" \"npm run dev -w @fda/web\"",
+    "build": "npm run generate -w @fda/api && npm run build -w @fda/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "npm run e2e -w @fda/web",
+    "verify:content": "tsx packages/content/verify-content.mts && tsx packages/content/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "vitest": "^5.1.2"
+  }
+}

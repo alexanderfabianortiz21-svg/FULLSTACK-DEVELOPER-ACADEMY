@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.pgdata
+apps/api/src/generated
+playwright-report
+test-results
+*.log
