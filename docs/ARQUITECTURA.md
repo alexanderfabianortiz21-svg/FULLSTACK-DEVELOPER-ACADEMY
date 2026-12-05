@@ -27,6 +27,6 @@
 ## Límites conocidos
 
 - Los ejercicios de React, backend, bases de datos no relacionales, Git, DevOps, nube, seguridad e IA practican su lógica en JavaScript, no dentro de esas herramientas; ellas se practican en los proyectos.
-- Las etapas 0 a 6 tienen una lección por módulo (dos en algoritmos) y las etapas 7 a 15, tres. Las etapas 16 a 20 (Python, algoritmos, ciencias de la computación, ingeniería de software y software de misión crítica) tienen dos por módulo. Un archivo de lecciones puede añadir un bloque @examen a un módulo que ya tiene examen: sus preguntas se suman al examen existente.
+- Las etapas 0 a 6 tienen una lección por módulo (dos en algoritmos) y las etapas 7 a 15, tres. Las etapas 16 a 20 (Python, algoritmos, ciencias de la computación, ingeniería de software y software de misión crítica) tienen dos por módulo, igual que las etapas 21 (matemáticas, ejercicios en Python) y 22 (lenguaje C). Los ejercicios de C simulan en JavaScript la memoria, los punteros y los bits; el C real se compila con gcc en las lecciones guiadas, porque el sandbox no incluye un compilador de C. Un archivo de lecciones puede añadir un bloque @examen a un módulo que ya tiene examen: sus preguntas se suman al examen existente.
 - No hay verificación de correo ni recuperación de contraseña: requieren un proveedor de correo.
 - Los proyectos los revisa una persona administradora.

@@ -62,6 +62,17 @@ export const courses: CourseDef[] = [
     m('Verificación y validación', 'Demostrar que el software hace lo correcto.', 'Pruebas basadas en propiedades|Casos límite|Cobertura MC/DC|Análisis estático|Métodos formales|Revisión de código'),
     m('Fiabilidad en producción', 'Operar sistemas que no se caen.', 'SRE|SLO y presupuesto de errores|Observabilidad|Tolerancia a fallos|Incidentes|Postmortems'),
   ]),
+  c(21, 'Matemáticas para la computación', 'La base matemática de los algoritmos, la seguridad y la IA.', [
+    m('Lógica y conjuntos', 'Razonar con precisión y demostrar.', 'Lógica proposicional|Tablas de verdad|Conjuntos|Cuantificadores|Demostraciones|Inducción'),
+    m('Matemática discreta', 'Contar, dividir y repetir.', 'Combinatoria|Divisibilidad|Aritmética modular|Números primos|Recurrencias'),
+    m('Probabilidad y estadística', 'Decidir con incertidumbre.', 'Probabilidad|Probabilidad condicional|Teorema de Bayes|Media y varianza|Distribuciones|Muestreo'),
+    m('Álgebra lineal para IA', 'Vectores y matrices, el idioma de los modelos.', 'Vectores|Producto punto|Similitud coseno|Matrices|Multiplicación de matrices|Transformaciones'),
+  ]),
+  c(22, 'Lenguaje C y sistemas', 'Programar cerca del hardware, como el software de vuelo.', [
+    m('Fundamentos de C', 'Compilar, tipos con tamaño y cadenas.', 'Compilación|Tipos y tamaños|Funciones|Arreglos|Cadenas terminadas en nulo|Desbordamientos'),
+    m('Punteros y memoria', 'Direcciones, pila, montón y errores de memoria.', 'Punteros|Aritmética de punteros|malloc y free|Fugas de memoria|Sanitizers y Valgrind'),
+    m('C para sistemas embebidos', 'Bits, registros y tiempo real.', 'Operaciones con bits|Registros de hardware|Búferes circulares|Memoria estática|Tiempo real|MISRA C'),
+  ]),
 ];
 
 const T = (category: string, tier: 'FUNDAMENTAL' | 'COMPLEMENTARY' | 'SPECIALIZATION', items: Record<string, string>) => Object.entries(items).map(([name, description]) => ({ slug: slugify(name.replace('#', ' sharp').replaceAll('+', ' plus').replace('.', ' ')), name, category, tier, description }));

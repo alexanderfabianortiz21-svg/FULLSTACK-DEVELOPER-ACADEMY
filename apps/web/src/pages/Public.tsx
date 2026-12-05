@@ -10,8 +10,8 @@ const STEPS = [
   ['Piensa', 'Algoritmos, pseudocódigo y diagramas antes de cualquier lenguaje.'],
   ['Escribe', 'Código que se ejecuta de verdad y te explica sus errores.'],
   ['Demuestra', 'Cada módulo se abre cuando dominas el anterior.'],
-  ['Construye', '30 proyectos, de una calculadora a un ordenador de a bordo.'],
-  ['Diseña', 'Python, algoritmos, sistemas e ingeniería de misión crítica.'],
+  ['Construye', '32 proyectos, de una calculadora a un ordenador de a bordo.'],
+  ['Diseña', 'Python, C, matemáticas, algoritmos e ingeniería de misión crítica.'],
 ];
 
 /** Muestra real de lo que hace la academia: un programa del estudiante, sus pruebas y un error explicado. */

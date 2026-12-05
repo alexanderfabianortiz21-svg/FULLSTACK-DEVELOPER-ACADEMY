@@ -30,7 +30,7 @@ test('la sesión usa una cookie HttpOnly y SameSite', async () => {
 });
 test('el currículo publica todas las etapas y solo abre la primera', async () => {
   const cs = (await ana.get('/api/curriculum')).body;
-  expect(cs).toHaveLength(21);
+  expect(cs).toHaveLength(23);
   const ms = cs.flatMap((c: { modules: { unlocked: boolean }[] }) => c.modules);
   expect(ms.filter((m: { unlocked: boolean }) => m.unlocked)).toHaveLength(1);
 });
