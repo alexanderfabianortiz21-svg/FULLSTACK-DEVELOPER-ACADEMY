@@ -35,6 +35,33 @@ export const courses: CourseDef[] = [
   c(13, 'DevOps, infraestructura y despliegue', 'Llevar el software a producción.', [m('Linux y servidores', 'La base.', 'Linux|DNS|HTTPS|Nginx'), m('Contenedores y CI/CD', 'Entregas repetibles.', 'Docker|Docker Compose|GitHub Actions'), m('Nube', 'Operar sistemas.', 'AWS|Azure|Google Cloud|Vercel|Netlify|Render|Monitoreo|Backups')]),
   c(14, 'Seguridad informática aplicada al desarrollo', 'Proteger lo que construyes, en entornos propios.', [m('Ataques y defensas', 'OWASP Top 10.', 'SQL Injection|XSS|CSRF|Control de acceso|CORS'), m('Datos y secretos', 'Buenas prácticas.', 'Hashing|Secretos|HTTPS|Seguridad de APIs|Dependencias')]),
   c(15, 'Tecnologías complementarias y especialización', 'Elegir tu camino.', [m('Otros lenguajes y frameworks', 'Panorama.', 'Python|Java|C#|PHP|Go|Next.js|Vue.js|Angular|Laravel|Django|Spring Boot|Flutter'), m('Herramientas modernas', 'Ecosistema.', 'Bun|pnpm|Redis|Kafka|GraphQL|WebSockets|Supabase|Firebase'), m('IA aplicada al desarrollo', 'Construir con modelos.', 'Fundamentos de IA|Claude|APIs de IA|Prompt Engineering|RAG|Embeddings|Agentes|MCP')]),
+  c(16, 'Python', 'Un segundo lenguaje, el de los datos, la automatización y la ciencia.', [
+    m('Fundamentos de Python', 'Sintaxis, decisiones, ciclos y funciones.', 'Sintaxis e indentación|Variables y tipos|Condicionales|Ciclos for y while|Funciones|f-strings'),
+    m('Colecciones en Python', 'Listas, diccionarios, conjuntos y comprensiones.', 'Listas|Tuplas|Diccionarios|Conjuntos|Comprensiones|Cadenas'),
+    m('Python profesional', 'Clases, excepciones, módulos y pruebas.', 'Clases|Excepciones|Generadores|Módulos y paquetes|Entornos virtuales|pytest|Tipado'),
+    m('Python en el mundo real', 'Archivos, datos, automatización y APIs.', 'Archivos|CSV y JSON|Automatización|FastAPI|pandas|Scripts'),
+  ]),
+  c(17, 'Estructuras de datos y algoritmos', 'Resolver problemas difíciles de forma eficiente.', [
+    m('Complejidad algorítmica', 'Medir cuánto cuesta un algoritmo.', 'Notación Big O|Tiempo y memoria|Mejor, peor y caso promedio|Compromisos'),
+    m('Estructuras de datos', 'Elegir dónde guardar para encontrar rápido.', 'Pilas|Colas|Listas enlazadas|Tablas hash|Árboles|Montículos|Grafos'),
+    m('Técnicas algorítmicas', 'Las ideas que resuelven casi todo.', 'Búsqueda binaria|Ordenamiento|Recursión|Divide y vencerás|Programación dinámica|Algoritmos voraces|BFS y DFS'),
+  ]),
+  c(18, 'Ciencias de la computación', 'Lo que ocurre debajo de tu código.', [
+    m('La máquina por dentro', 'Bits, memoria, procesador y compiladores.', 'Binario y hexadecimal|Representación de datos|Memoria|CPU|Compiladores e intérpretes'),
+    m('Sistemas operativos y concurrencia', 'Procesos, hilos y tareas a la vez.', 'Procesos|Hilos|Planificación|Condiciones de carrera|Bloqueos e interbloqueos'),
+    m('Redes a fondo', 'Del cable a HTTP/3.', 'Modelo TCP/IP|Direcciones y subredes|TCP y UDP|TLS|HTTP/2 y HTTP/3|Latencia'),
+  ]),
+  c(19, 'Ingeniería de software', 'Diseñar sistemas que crecen y equipos que entregan.', [
+    m('Requisitos y diseño', 'Entender qué construir antes de construirlo.', 'Requisitos|Historias de usuario|Criterios de aceptación|UML|Modelado del dominio|Decisiones de arquitectura'),
+    m('Patrones de diseño', 'Soluciones probadas a problemas repetidos.', 'Creacionales|Estructurales|De comportamiento|Código limpio|Refactorización'),
+    m('Diseño de sistemas', 'Arquitecturas para millones de usuarios.', 'Escalabilidad|Caché|Balanceo de carga|Colas|Particionado|Teorema CAP|Microservicios'),
+    m('Proceso y equipo', 'Cómo trabajan los equipos profesionales.', 'Agile|Scrum|Kanban|Estimación|Versionado|Documentación|Liderazgo técnico'),
+  ]),
+  c(20, 'Software de misión crítica', 'Ingeniería con la disciplina de la industria aeroespacial.', [
+    m('Código confiable', 'Reglas para software que no puede fallar.', 'Las reglas del Poder de 10|Programación defensiva|Aserciones|Límites fijos|Redundancia'),
+    m('Verificación y validación', 'Demostrar que el software hace lo correcto.', 'Pruebas basadas en propiedades|Casos límite|Cobertura MC/DC|Análisis estático|Métodos formales|Revisión de código'),
+    m('Fiabilidad en producción', 'Operar sistemas que no se caen.', 'SRE|SLO y presupuesto de errores|Observabilidad|Tolerancia a fallos|Incidentes|Postmortems'),
+  ]),
 ];
 
 const T = (category: string, tier: 'FUNDAMENTAL' | 'COMPLEMENTARY' | 'SPECIALIZATION', items: Record<string, string>) => Object.entries(items).map(([name, description]) => ({ slug: slugify(name.replace('#', ' sharp').replaceAll('+', ' plus').replace('.', ' ')), name, category, tier, description }));
@@ -42,7 +69,7 @@ export const technologies = [
   ...T('Base web', 'FUNDAMENTAL', { HTML5: 'Estructura de las páginas.', CSS3: 'Apariencia y adaptación.', JavaScript: 'Lenguaje de la web.', TypeScript: 'JavaScript con tipos.', React: 'Interfaces por componentes.', 'Node.js': 'JavaScript en el servidor.', PostgreSQL: 'Base de datos relacional.', Git: 'Control de versiones.', Docker: 'Empaquetar aplicaciones.' }),
   ...T('Lenguajes', 'SPECIALIZATION', { Python: 'Datos, automatización e IA.', Java: 'Sistemas empresariales y Android.', 'C#': 'Plataforma .NET y videojuegos.', PHP: 'Sitios y gestores de contenido.', Go: 'Servicios en la nube.', C: 'Sistemas y dispositivos.', 'C++': 'Alto rendimiento.', Kotlin: 'Android moderno.', Swift: 'Aplicaciones de Apple.', Dart: 'Lenguaje de Flutter.' }),
   ...T('Frameworks', 'COMPLEMENTARY', { 'Next.js': 'React con renderizado en servidor.', 'Vue.js': 'Alternativa progresiva a React.', Angular: 'Framework completo de frontend.', Svelte: 'Componentes compilados.', NestJS: 'Backend estructurado en Node.js.' }),
-  ...T('Frameworks', 'SPECIALIZATION', { Laravel: 'Backend en PHP.', Django: 'Backend completo en Python.', FastAPI: 'APIs rápidas en Python.', 'Spring Boot': 'Backend en Java.', 'NET': 'Plataforma .NET de Microsoft.', Flutter: 'Móvil multiplataforma.', 'React Native': 'Móvil con React.' }),
+  ...T('Frameworks', 'SPECIALIZATION', { Laravel: 'Backend en PHP.', Django: 'Backend completo en Python.', FastAPI: 'APIs rápidas en Python.', 'Spring Boot': 'Backend en Java.', 'NET': 'Plataforma .NET de Microsoft.', Flutter: 'Móvil multiplataforma.', 'React Native': 'Móvil con React.', pytest: 'Pruebas en Python.', pandas: 'Análisis de datos en Python.' }),
   ...T('Herramientas', 'COMPLEMENTARY', { Bun: 'Entorno de ejecución rápido.', pnpm: 'Gestor de paquetes eficiente.', Turborepo: 'Monorepositorios.', Storybook: 'Catálogo de componentes.', Figma: 'Diseño de interfaces.', Redis: 'Datos en memoria.', GraphQL: 'Consultas flexibles a APIs.', WebSockets: 'Comunicación en tiempo real.', Supabase: 'Backend sobre PostgreSQL.', Firebase: 'Backend de Google.', Appwrite: 'Backend de código abierto.' }),
   ...T('Herramientas', 'SPECIALIZATION', { RabbitMQ: 'Colas de mensajes.', Kafka: 'Flujos masivos de eventos.', Elasticsearch: 'Búsqueda a gran escala.' }),
   ...T('Inteligencia artificial', 'COMPLEMENTARY', { Claude: 'Modelos de lenguaje de Anthropic.', OpenAI: 'Modelos de lenguaje de OpenAI.', 'Prompt Engineering': 'Diseñar buenas instrucciones.' }),

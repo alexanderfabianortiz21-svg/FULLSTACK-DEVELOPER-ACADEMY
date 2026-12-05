@@ -8,7 +8,7 @@ import { ENGINE } from '@/lib/utils';
 
 const START: Record<string, string> = {
   JS: 'const nombre = "mundo";\nconsole.log(`Hola, ${nombre}`);\n', TS: 'function doble(n: number): number {\n  return n * 2;\n}\nconsole.log(doble(21));\n',
-  SQL: "CREATE TABLE libros (id int PRIMARY KEY, titulo text, paginas int);\nINSERT INTO libros VALUES (1, 'Rayuela', 600), (2, 'Ficciones', 200);\n\nSELECT titulo FROM libros WHERE paginas > 300;\n", HTML: '<style>\n  h1 { color: teal; }\n</style>\n\n<h1>Hola</h1>\n',
+  SQL: "CREATE TABLE libros (id int PRIMARY KEY, titulo text, paginas int);\nINSERT INTO libros VALUES (1, 'Rayuela', 600), (2, 'Ficciones', 200);\n\nSELECT titulo FROM libros WHERE paginas > 300;\n", PY: 'def doble(n):\n    return n * 2\n\nfor x in range(1, 4):\n    print(x, doble(x))\n', HTML: '<style>\n  h1 { color: teal; }\n</style>\n\n<h1>Hola</h1>\n',
 };
 export default function Playground() {
   const [lang, setLang] = useState('JS'), [codes, setCodes] = useState(START), [r, setR] = useState<RunResult | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState('');

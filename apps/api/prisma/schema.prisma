@@ -27,6 +27,7 @@ enum Engine {
   TS
   HTML
   SQL
+  PY
 }
 enum LessonStatus {
   STARTED

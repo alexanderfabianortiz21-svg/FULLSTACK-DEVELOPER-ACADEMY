@@ -50,3 +50,22 @@ test('SQL corre en PostgreSQL real', async () => {
   const r = await execute({ engine: 'SQL', code: 'SELECT nombre FROM p WHERE precio > 5', mode: 'grade', tests: [{ setup: "CREATE TABLE p(nombre text, precio int); INSERT INTO p VALUES('a',3),('b',9);" }, { rows: [['b']] }] });
   expect(r.tests).toHaveLength(1); expect(r.tests[0]!.passed).toBe(true);
 });
+
+const py = (code: string, tests: unknown[] = [], mode: 'run' | 'grade' = 'run') => execute({ engine: 'PY', code, tests, mode });
+test('Python: ejecuta, informa la línea y califica por llamada', async () => {
+  const r = await py('print(sum(range(4)))\nprint(nombre)');
+  expect(r.stdout).toBe('6\n');
+  expect(r.error).toMatchObject({ name: 'NameError', line: 2 });
+  const g = await py('def doble(n):\n    return n * 2', [{ call: 'doble(2.5)', eq: 5 }, { call: 'doble("a")', eq: 'aa' }, { call: '1 / 0', throws: true }], 'grade');
+  expect(g.tests.every((t) => t.passed)).toBe(true);
+}, 30_000);
+test('Python: no lee archivos del servidor, no llega al proceso y corta ciclos infinitos', async () => {
+  const fs = await py('print(open("/etc/passwd").read())');
+  expect(fs.error).not.toBeNull();
+  const js = await py('import sys\ndel sys.modules["pyodide_js"]\nimport pyodide_js\nprint(pyodide_js._module.constructor.constructor("return process")())');
+  expect(js.error?.message).toMatch(/Code generation from strings disallowed/);
+  const env = await py('import js\nprint(js.process)');
+  expect(env.stdout).toBe('');
+  const loop = await py('while True:\n    pass');
+  expect(loop.error?.name).toBe('TiempoAgotado');
+}, 60_000);

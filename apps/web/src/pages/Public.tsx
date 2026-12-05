@@ -10,7 +10,8 @@ const STEPS = [
   ['Piensa', 'Algoritmos, pseudocódigo y diagramas antes de cualquier lenguaje.'],
   ['Escribe', 'Código que se ejecuta de verdad y te explica sus errores.'],
   ['Demuestra', 'Cada módulo se abre cuando dominas el anterior.'],
-  ['Construye', '26 proyectos, de una calculadora a un sistema en la nube.'],
+  ['Construye', '30 proyectos, de una calculadora a un ordenador de a bordo.'],
+  ['Diseña', 'Python, algoritmos, sistemas e ingeniería de misión crítica.'],
 ];
 
 /** Muestra real de lo que hace la academia: un programa del estudiante, sus pruebas y un error explicado. */
@@ -41,7 +42,7 @@ export function Welcome() {
         <section className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
           <div className="grid gap-7">
             <h1 className="text-[clamp(2.6rem,6.6vw,5.4rem)] font-[720] tracking-[-0.025em] [font-stretch:94%]">De nunca haber programado a <span className="trazo whitespace-nowrap">construir software.</span></h1>
-            <p className="max-w-[52ch] text-lg text-mute sm:text-xl">Una academia en español que empieza por qué es una computadora y avanza, paso a paso, hasta aplicaciones Full-Stack desplegadas.</p>
+            <p className="max-w-[52ch] text-lg text-mute sm:text-xl">Una academia en español que empieza por qué es una computadora y avanza, paso a paso, hasta diseñar, verificar y operar software con disciplina de ingeniería.</p>
             <div><Link to="/registro" className={button({ className: 'min-h-14 px-7 text-lg' })}>Crear cuenta<ArrowRight className="size-5" aria-hidden /></Link></div>
           </div>
           <ol className="relative grid gap-7 pl-12">

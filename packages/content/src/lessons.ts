@@ -23,7 +23,8 @@ function questions(src: string, where: string): Question[] {
 
 function sections(src: string) {
   const out: Record<string, string> = {}; let arg = '';
-  for (const part of src.split(/^@/m).slice(1)) {
+  // Solo los nombres de sección conocidos abren sección: un decorador de Python (@dataclass) es código.
+  for (const part of src.split(/^@(?=(?:objetivos|explica|sirve|porque|como|diario|codigo|guiado|solo|proyecto|errores|terminos|resumen|recursos|quiz)\b)/m).slice(1)) {
     const nl = part.indexOf('\n'), [name, a] = part.slice(0, nl).trim().split(' ');
     out[name!] = part.slice(nl + 1).trim(); if (name === 'codigo') arg = a ?? 'text';
   }

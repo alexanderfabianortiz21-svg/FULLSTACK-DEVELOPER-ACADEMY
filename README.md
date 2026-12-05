@@ -1,6 +1,6 @@
 # FullStack Developer Academy
 
-Academia en español para aprender desarrollo Full-Stack desde cero: 16 etapas, 49 módulos, 96 lecciones, 389 ejercicios que se ejecutan de verdad, exámenes, 26 proyectos, certificados, profesor con Claude y panel de administración.
+Academia en español para aprender desarrollo Full-Stack desde cero: 21 etapas, 66 módulos, 130 lecciones, 467 ejercicios que se ejecutan de verdad (JavaScript, TypeScript, HTML y CSS, SQL y Python), exámenes, 30 proyectos, certificados, profesor con Claude y panel de administración.
 
 ## Empezar
 

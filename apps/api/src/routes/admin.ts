@@ -17,7 +17,7 @@ const list = z.array(z.string().max(2000)).max(100);
 const order = z.number().int().min(0).max(100_000);
 
 const exerciseFields = z.object({
-  slug, moduleId: z.uuid().nullable(), order, title: text, engine: z.enum(['JS', 'TS', 'HTML', 'SQL']), topic: text, skill: text,
+  slug, moduleId: z.uuid().nullable(), order, title: text, engine: z.enum(['JS', 'TS', 'HTML', 'SQL', 'PY']), topic: text, skill: text,
   difficulty: z.enum(['ABSOLUTE_BEGINNER', 'BEGINNER', 'BASIC', 'INTERMEDIATE', 'ADVANCED', 'PROFESSIONAL']), required: z.boolean(), status, points: z.number().int().min(1).max(500),
   statement: text, objective: text, prerequisites: list, sampleInput: z.string().max(4000), sampleOutput: z.string().max(4000), starter: z.string().max(20_000), tests: testsSchema, hints: list.min(1), solutionCode: text, solutionExplanation: text,
 });

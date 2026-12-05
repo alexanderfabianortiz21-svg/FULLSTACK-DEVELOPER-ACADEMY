@@ -1,4 +1,4 @@
-export type Engine = 'JS' | 'TS' | 'HTML' | 'SQL';
+export type Engine = 'JS' | 'TS' | 'HTML' | 'SQL' | 'PY';
 export type Diff = 'ABSOLUTE_BEGINNER' | 'BEGINNER' | 'BASIC' | 'INTERMEDIATE' | 'ADVANCED' | 'PROFESSIONAL';
 export interface ExerciseDef {
   slug: string; module: string | null; title: string; engine: Engine; topic: string; skill: string; difficulty: Diff; required: boolean; points: number;
@@ -31,9 +31,9 @@ export function group(g: Group) {
     list,
     /** Programa con datos de entrada ya creados; se califica lo que muestra por consola. */
     io(title: string, skill: string, d: string, objective: string, statement: string, cases: [Vars, string][], hints: string[], solution: string, explanation: string, extra: Record<string, unknown>[] = []) {
-      const [v, out] = cases[0]!; const names = Object.keys(v);
+      const [v, out] = cases[0]!; const names = Object.keys(v); const note = engine === 'PY' ? '#' : '//';
       add(title, skill, d, objective, statement, {
-        starter: names.length ? `// Ya existen estos datos: ${names.join(', ')}\n\n` : '// Escribe tu programa aquí\n\n',
+        starter: names.length ? `${note} Ya existen estos datos: ${names.join(', ')}\n\n` : `${note} Escribe tu programa aquí\n\n`,
         tests: [...cases.map(([vars, o], i) => ({ vars, out: o, ...(i >= 2 ? { hidden: true } : {}) })), ...extra],
         sampleInput: names.map((n) => `${n} = ${show(v[n])}`).join('\n'), sampleOutput: out,
       }, hints, solution, explanation, engine);

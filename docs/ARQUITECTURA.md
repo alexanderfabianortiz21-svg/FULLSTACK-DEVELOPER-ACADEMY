@@ -17,6 +17,7 @@
 
 - Contraseñas con scrypt; sesión en cookie HttpOnly y SameSite=Lax. Las escrituras exigen que `Origin` coincida con `WEB_ORIGIN`.
 - El código del estudiante corre en un `worker_thread` sin variables de entorno, con límites de tiempo y memoria: JavaScript y TypeScript en QuickJS (WebAssembly), SQL en PGlite efímero. Nunca toca la base real.
+- Python corre en Pyodide (WebAssembly) dentro de un proceso aparte lanzado con el modelo de permisos de Node: solo puede leer los archivos de Pyodide, no puede escribir, crear procesos ni generar código JavaScript desde texto, y el módulo `js` de Python no da acceso al proceso.
 - La vista previa HTML usa un `iframe` con `sandbox` vacío: no ejecuta scripts.
 - CSP con Helmet, límites de frecuencia y validación con Zod.
 - Los límites de frecuencia viven en memoria: con varias réplicas hace falta un almacén compartido. Para un despliegue abierto a desconocidos, limita también CPU y memoria del contenedor.
@@ -26,6 +27,6 @@
 ## Límites conocidos
 
 - Los ejercicios de React, backend, bases de datos no relacionales, Git, DevOps, nube, seguridad e IA practican su lógica en JavaScript, no dentro de esas herramientas; ellas se practican en los proyectos.
-- Las etapas 0 a 6 tienen una lección por módulo (dos en algoritmos) y las etapas 7 a 15, tres. Un archivo de lecciones puede añadir un bloque @examen a un módulo que ya tiene examen: sus preguntas se suman al examen existente.
+- Las etapas 0 a 6 tienen una lección por módulo (dos en algoritmos) y las etapas 7 a 15, tres. Las etapas 16 a 20 (Python, algoritmos, ciencias de la computación, ingeniería de software y software de misión crítica) tienen dos por módulo. Un archivo de lecciones puede añadir un bloque @examen a un módulo que ya tiene examen: sus preguntas se suman al examen existente.
 - No hay verificación de correo ni recuperación de contraseña: requieren un proveedor de correo.
 - Los proyectos los revisa una persona administradora.

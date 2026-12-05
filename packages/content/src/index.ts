@@ -6,6 +6,7 @@ import { logic1 } from './logic1.ts';
 import { logic2 } from './logic2.ts';
 import { more } from './more.ts';
 import { avanzado } from './avanzado.ts';
+import { ingenieria } from './ingenieria.ts';
 import { projects } from './projects.ts';
 
 export * from './types.ts';
@@ -20,5 +21,5 @@ for (const e of free) e.module = e.engine === 'SQL' ? 'sql-con-postgresql' : MOD
 
 const titles = new Map(courses.flatMap((c) => c.modules.map((m) => [m.slug, m.title] as const)));
 export const assessments = exams.map((a) => ({ ...a, title: `Examen: ${titles.get(a.module) ?? a.module}` }));
-export const exercises = [...logic1, ...logic2, ...js, ...free, ...more, ...avanzado];
+export const exercises = [...logic1, ...logic2, ...js, ...free, ...more, ...avanzado, ...ingenieria];
 export { courses, lessons, projects, technologies };

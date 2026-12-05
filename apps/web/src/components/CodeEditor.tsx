@@ -1,13 +1,14 @@
 import { css } from '@codemirror/lang-css';
 import { html } from '@codemirror/lang-html';
 import { javascript } from '@codemirror/lang-javascript';
+import { python } from '@codemirror/lang-python';
 import { PostgreSQL, sql } from '@codemirror/lang-sql';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
 import CodeMirror, { EditorView, keymap, Prec } from '@uiw/react-codemirror';
 import { useMemo, useRef } from 'react';
 
-const LANG: Record<string, () => ReturnType<typeof javascript>> = { JS: () => javascript(), TS: () => javascript({ typescript: true }), HTML: () => html(), SQL: () => sql({ dialect: PostgreSQL }), CSS: () => css(), JSON: () => javascript() };
+const LANG: Record<string, () => ReturnType<typeof javascript>> = { JS: () => javascript(), TS: () => javascript({ typescript: true }), HTML: () => html(), SQL: () => sql({ dialect: PostgreSQL }), PY: () => python(), CSS: () => css(), JSON: () => javascript() };
 const look = EditorView.theme({
   '&': { backgroundColor: 'var(--bg)', color: 'var(--ink)' }, '.cm-content': { caretColor: 'var(--tiza)', padding: '12px 0' }, '.cm-cursor': { borderLeftColor: 'var(--tiza)', borderLeftWidth: '2px' },
   '.cm-gutters': { backgroundColor: 'var(--bg)', color: 'var(--mute)', border: 'none' }, '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'color-mix(in srgb, var(--raise) 60%, transparent)' },

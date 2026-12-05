@@ -6,7 +6,10 @@ const HELP: Record<string, string> = {
   ReferenceError: 'Usas un nombre que no existe en este punto. Revisa si lo declaraste, si está bien escrito y si está en el mismo ámbito.', SyntaxError: 'El código no está bien formado. Revisa paréntesis, llaves, comillas y comas cerca de la línea indicada.',
   TypeError: 'Haces una operación que ese valor no admite, por ejemplo leer una propiedad de undefined o llamar a algo que no es una función.', RangeError: 'Un valor está fuera de lo permitido; en recursión suele faltar el caso base.',
   ServidorOcupado: 'No es un error de tu código: el servidor estaba ocupado. Vuelve a pulsar el botón.',
-  TiempoAgotado: 'Algo no termina. Comprueba que tu ciclo cambie la variable de la que depende su condición.', SQL: 'PostgreSQL rechazó la consulta. Lee la palabra que señala el mensaje y lo que hay justo antes.',
+  TiempoAgotado: 'Algo no termina. Comprueba que tu ciclo cambie la variable de la que depende su condición.', NameError: 'Usas un nombre que Python no conoce en este punto. Revisa si le asignaste un valor antes y si está bien escrito.', IndentationError: 'La sangría no es coherente. En Python los bloques se marcan con 4 espacios después de los dos puntos.',
+  ZeroDivisionError: 'Divides entre cero. Comprueba ese caso antes de dividir.', IndexError: 'Pides una posición que no existe. Las posiciones van de 0 a len(lista) - 1.', KeyError: 'Pides una clave que el diccionario no tiene. Usa .get() o comprueba con in antes.',
+  ValueError: 'El valor tiene el tipo correcto pero no es válido, por ejemplo int("hola").', AttributeError: 'Ese valor no tiene el atributo o método que usas. Revisa su tipo con type().', RecursionError: 'La función se llama a sí misma sin parar. Revisa el caso base.',
+  SQL: 'PostgreSQL rechazó la consulta. Lee la palabra que señala el mensaje y lo que hay justo antes.',
 };
 const text = (c: unknown) => (c === null ? 'NULL' : typeof c === 'object' ? JSON.stringify(c) : String(c));
 const Block = ({ children }: { children: string }) => <pre className="overflow-x-auto rounded-md bg-bg p-2 font-mono text-sm whitespace-pre-wrap">{children || '(vacío)'}</pre>;

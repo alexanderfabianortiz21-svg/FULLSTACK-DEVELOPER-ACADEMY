@@ -140,7 +140,7 @@ learn.post('/exercises/:slug/solution', async (req, res) => {
 });
 /** Editor libre: ejecuta código sin calificarlo. */
 learn.post('/playground', runLimit, async (req, res) => {
-  const d = body(codeBody.extend({ engine: z.enum(['JS', 'TS', 'SQL']) }), req);
+  const d = body(codeBody.extend({ engine: z.enum(['JS', 'TS', 'SQL', 'PY']) }), req);
   res.json(await execute({ engine: d.engine, code: d.code, tests: [], mode: 'run' }));
 });
 
